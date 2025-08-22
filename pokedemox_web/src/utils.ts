@@ -1,0 +1,18 @@
+export const validateEmail = (email: string) => {
+  if (!email) return 'Email is required'
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  if (!emailRegex.test(email)) return 'Please enter a valid email'
+  return null
+}
+
+export const validatePassword = (password: string) => {
+  if (!password) return 'Password is required'
+  if (password.length < 6) return 'Password must be at least 6 characters'
+  return null
+}
+
+export const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+
+// function timeout(ms) {
+//   return new Promise((resolve) => setTimeout(resolve, ms))
+// }

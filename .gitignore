@@ -1,0 +1,10 @@
+# Environment variables
+.env
+*.env
+.env.*
+!.env.example
+
+# Secrets
+secrets.*
+config/*.local
+
