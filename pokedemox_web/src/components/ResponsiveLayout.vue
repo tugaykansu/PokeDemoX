@@ -16,7 +16,18 @@
     </div>
 
     <div v-if="isMobile" class="bottom-nav">
-      <p>bottom nav</p>
+      <RouterLink to="/home">
+        <img src="@/assets/icons/home.svg" alt="home" height="32" width="32" />
+      </RouterLink>
+      <RouterLink to="/pokedex">
+        <img src="@/assets/icons/pokedex.svg" alt="pokedex" height="32" width="32" />
+      </RouterLink>
+      <RouterLink to="/pokeball_belt">
+        <img src="@/assets/icons/belt.svg" alt="belt" height="32" width="32" />
+      </RouterLink>
+      <RouterLink to="/user">
+        <img src="@/assets/icons/user.svg" alt="user" height="32" width="32" />
+      </RouterLink>
     </div>
   </div>
 </template>
@@ -50,6 +61,10 @@ onUnmounted(() => {
 
 .header {
   grid-area: header;
+  padding: 12px 24px;
+  box-shadow:
+    0 4px 8px 0 rgba(222, 222, 222, 0.2),
+    0 6px 20px 0 rgba(0, 0, 0, 0.19);
 }
 
 .side-nav {
@@ -58,15 +73,25 @@ onUnmounted(() => {
 
 .body {
   grid-area: body;
+  padding: 0 16px;
 }
 
 .bottom-nav {
   grid-area: bottom-nav;
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  background-color: var(--color-background);
+  box-shadow:
+    0 4px 8px 0 rgba(0, 0, 0, 0.19),
+    0 6px 20px 0 rgba(222, 222, 222, 0.2);
 }
 
 nav {
-  font-size: 12px;
-  text-align: center;
+  font-size: 20px;
   margin-top: 2rem;
 }
 
@@ -79,9 +104,8 @@ nav a.router-link-exact-active:hover {
 }
 
 nav a {
-  display: inline-block;
+  display: block;
   padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
 }
 
 nav a:first-of-type {
@@ -94,7 +118,7 @@ nav a:first-of-type {
       'header header'
       'side-nav body';
     grid-template-columns: 20% 80%;
-    grid-template-rows: 120px 1fr;
+    grid-template-rows: 80px 1fr;
   }
 }
 
@@ -104,7 +128,7 @@ nav a:first-of-type {
       'header'
       'body'
       'bottom-nav';
-    grid-template-rows: 60px 1fr 60px;
+    grid-template-rows: 80px 1fr 60px;
   }
 }
 </style>

@@ -21,7 +21,7 @@ export const usePokeballBeltStore = defineStore('pokeballBelt', () => {
     }
   }
 
-  const addPokemon = async (pokemonName) => {
+  const addPokemon = async (pokemonName: string) => {
     if (!pokemonName) return
     loading.value = true
     error.value = null
@@ -36,7 +36,7 @@ export const usePokeballBeltStore = defineStore('pokeballBelt', () => {
     }
   }
 
-  const removePokemon = async (pokemonName) => {
+  const removePokemon = async (pokemonName: string) => {
     loading.value = true
     error.value = null
     try {
@@ -50,5 +50,9 @@ export const usePokeballBeltStore = defineStore('pokeballBelt', () => {
     }
   }
 
-  return { belt, loading, error, fetchBelt, addPokemon, removePokemon }
+  const hasPokemon = (pokemonName: string) => {
+    return belt.value.some((p) => p == pokemonName)
+  }
+
+  return { belt, loading, error, fetchBelt, addPokemon, removePokemon, hasPokemon }
 })

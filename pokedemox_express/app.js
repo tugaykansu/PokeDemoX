@@ -92,7 +92,7 @@ app.get('/belt', requireAuth, (req, res) => {
 });
 
 app.post('/belt', requireAuth, (req, res) => {
-    const { pokemon } = req.body;
+    const pokemon  = req.body.pokemonName;
     if (!pokemon) return res.status(400).send('Pokemon name required');
 
     userPokeBelts[req.user].push(pokemon);

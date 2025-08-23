@@ -10,7 +10,6 @@
 
 .app-header {
   margin: 0;
-  padding: 12px 24px;
   width: 100%;
   font-size: 36px;
 }
@@ -73,6 +72,10 @@ button:disabled {
   cursor: not-allowed;
 }
 
+.red-button {
+  border-color: #dc3545;
+}
+
 a,
 .green {
   text-decoration: none;
@@ -94,5 +97,4 @@ a,
     0 4px 8px 0 rgba(222, 222, 222, 0.2),
     0 6px 20px 0 rgba(0, 0, 0, 0.19);
   padding: 8px;
-  margin: 8px;
 }
